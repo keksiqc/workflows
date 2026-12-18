@@ -1,0 +1,10 @@
+repos:
+  - repo: local
+    hooks:
+      - id: arbitre
+        name: Lint GitHub Actions
+        entry: arbitre
+        language: python
+        additional_dependencies: [arbitre==3.0.0]
+        types: [yaml]
+        files: '^(\.github/workflows/|general/)'

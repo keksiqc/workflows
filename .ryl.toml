@@ -51,7 +51,7 @@ max-spaces-inside = 1
 indent-sequences = "whatever"
 
 [lint.rules.merge-keys]
-# Workflow merge keys unsupported: https://github.com/rhysd/actionlint/blob/main/parse.go
+# GitHub Actions does not support YAML merge keys.
 level = "error"
 
 [lint.rules.quoted-strings]
