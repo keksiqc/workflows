@@ -22,6 +22,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/arbitre@89e2bcc95c89e7d4509061a19636c436f808a726  # v3.0.0
-        with:
-          files: .github/workflows/arbitre.yml general/codeql.yml
+      - id: arbitre
+        uses: jdx/arbitre@89e2bcc95c89e7d4509061a19636c436f808a726  # v3.0.0
+      - name: Lint copyable workflow examples
+        shell: bash
+        env:
+          ARBITRE: ${{ steps.arbitre.outputs.executable }}
+        run: |
+          git ls-files -z -- 'general/*.yml' 'general/*.yaml' |
+            xargs -0 -r -- "$ARBITRE" --format github

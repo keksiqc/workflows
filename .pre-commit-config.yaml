@@ -7,4 +7,4 @@ repos:
         language: python
         additional_dependencies: [arbitre==3.0.0]
         types: [yaml]
-        files: '^(\.github/workflows/|general/)'
+        files: '^(general/|\.github/workflows/|\.github/dependabot\.ya?ml$|(.*/)?action\.ya?ml$)'
